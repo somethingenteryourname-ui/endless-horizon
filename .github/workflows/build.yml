@@ -52,7 +52,11 @@ jobs:
           if [ "${{ matrix.kind }}" = "sodium" ]; then python3 tools/fetch_test_mods.py | tee versions.txt; fi
           mkdir -p build/playtest && echo "eula=true" > build/playtest/eula.txt
           for attempt in 1 2; do
-            timeout 2700 gradle playTest -Ploader_version=0.20.1 --stacktrace > gametest-full.log 2>&1
+            timeout 2700 gradle playTest -Ploader_version=0.20.1 --stacktrace > gametest-full.log 2>&1 &
+            job=$!
+            sleep 300
+            if ! grep -q HORIZONTEST gametest-full.log; then echo "the test never started"; pkill -f KnotClient; fi
+            wait $job
             status=$?
             if grep -q "Timeout loading world" gametest-full.log; then continue; fi
             break
