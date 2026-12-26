@@ -25,8 +25,7 @@ dependencies {
     // Sodium is optional for players; it is only needed here to compile the parts that talk to it
     modCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
     if (project.hasProperty('withSodium')) {
-        modLocalRuntime "maven.modrinth:sodium:${project.findProperty('sodiumRuntime') ?: project.sodium_version}"
-        if (project.hasProperty('sodiumExtraRuntime')) modLocalRuntime "maven.modrinth:sodium-extra:${project.sodiumExtraRuntime}"
+        modLocalRuntime fileTree(dir: 'testmods', include: '*.jar')
     }
 }
 
