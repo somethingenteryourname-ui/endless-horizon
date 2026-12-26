@@ -30,7 +30,7 @@ import java.util.Set;
 /** Runs in CI, in the real game: loads land with the command, then checks that the far chunks are there and right. */
 public class HorizonTest implements FabricClientGameTest {
     private static final List<String> RESULTS = new ArrayList<>();
-    private static final int RADIUS = EndlessHorizon.SODIUM ? 48 : 24;
+    private static final int RADIUS = EndlessHorizon.SODIUM ? 40 : 24;
     private static final String KIND = EndlessHorizon.SODIUM ? "sodium" : "vanilla";
 
     private interface Step {

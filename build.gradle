@@ -24,9 +24,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     // Sodium is optional for players; it is only needed here to compile the parts that talk to it
     modCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
-    if (project.hasProperty('withSodium')) {
-        modLocalRuntime fileTree(dir: 'testmods', include: '*.jar')
-    }
+    productionRuntimeMods("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}") { transitive = false }
 }
 
 processResources {
@@ -58,4 +56,27 @@ fabricApi {
         enableClientGameTests = true
         eula = true
     }
+}
+
+// The in-game test runs the finished jar in a normal game, together with whatever is in testmods/
+def gametestJar = tasks.register('gametestJar', Jar) {
+    from sourceSets.gametest.output
+    archiveClassifier = 'gametest-dev'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+
+def remapGametestJar = tasks.register('remapGametestJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn gametestJar
+    inputFile = gametestJar.flatMap { it.archiveFile }
+    classpath.from sourceSets.gametest.compileClasspath
+    addNestedDependencies = false
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('testjars')
+}
+
+tasks.register('playTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from remapGametestJar
+    mods.from fileTree(dir: 'testmods', include: '*.jar')
+    runDir = layout.buildDirectory.dir('playtest')
+    jvmArgs.addAll('-Dfabric.client.gametest', '-Dfabric.client.gametest.disableNetworkSynchronizer=true', '-Xmx4G')
 }

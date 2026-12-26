@@ -49,13 +49,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
           set +e
-          export JAVA_TOOL_OPTIONS="-Dfabric.client.gametest.disableNetworkSynchronizer=true"
-          if [ "${{ matrix.kind }}" = "sodium" ]; then
-            python3 tools/fetch_test_mods.py | tee versions.txt
-            EXTRA="-PwithSodium"
-          fi
+          if [ "${{ matrix.kind }}" = "sodium" ]; then python3 tools/fetch_test_mods.py | tee versions.txt; fi
+          mkdir -p build/playtest && echo "eula=true" > build/playtest/eula.txt
           for attempt in 1 2; do
-            timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest $EXTRA --stacktrace > gametest-full.log 2>&1
+            timeout 2700 gradle playTest -Ploader_version=0.20.1 --stacktrace > gametest-full.log 2>&1
             status=$?
             if grep -q "Timeout loading world" gametest-full.log; then continue; fi
             break

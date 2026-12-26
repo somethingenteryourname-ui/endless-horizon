@@ -79,7 +79,10 @@ public final class ChunkLoadTask {
     private final ArrayDeque<Todo> toMake = new ArrayDeque<>();
     /** Squares with chunks still in the making, oldest first. After a restart the work begins again at the oldest. */
     private final ArrayDeque<Square> unfinished = new ArrayDeque<>();
-    /** Chunks near a player, kept for a few seconds until light from their neighbours has spread and then saved by us. */
+    /**
+     * Finished chunks, kept for a few seconds until light from their neighbours has spread, then saved and let go.
+     * The game itself would only save them when it unloads them, which can take minutes or, near a player, forever.
+     */
     private final ArrayDeque<Held> held = new ArrayDeque<>();
     /** {time, done} once a second, for the speed. */
     private final ArrayDeque<long[]> history = new ArrayDeque<>();
@@ -249,21 +252,11 @@ public final class ChunkLoadTask {
             chunk = CompletableFuture.failedFuture(e);
         }
         chunk.whenCompleteAsync((result, error) -> {
-            if (nearPlayer(pos)) held.add(new Held(pos, System.currentTimeMillis()));
-            else chunks.removeTicket(TICKET, pos, 0);
+            held.add(new Held(pos, System.currentTimeMillis()));
             working--;
             finished(todo);
             if (error != null && failed++ < 5) EndlessHorizon.LOG.warn("Could not load chunk {}", pos, error);
         }, server);
-    }
-
-    /** The game keeps chunks around players in memory without saving them. */
-    private boolean nearPlayer(ChunkPos pos) {
-        int near = server.getPlayerManager().getViewDistance() + 16;
-        for (ServerPlayerEntity player : world.getPlayers()) {
-            if (player.getChunkPos().getChebyshevDistance(pos) <= near) return true;
-        }
-        return false;
     }
 
     private void letGo(boolean all) {
