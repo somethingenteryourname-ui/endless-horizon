@@ -126,7 +126,7 @@ public class HorizonTest implements FabricClientGameTest {
         for (String s : RESULTS) log(s);
     }
 
-    private void slider(ClientGameTestContext ctx) {
+    private void slider(ClientGameTestContext ctx) throws java.io.IOException {
         String text = ctx.computeOnClient(mc -> {
             mc.options.getViewDistance().setValue(EndlessHorizon.INFINITE);
             return mc.options.getViewDistance().toString() + " value " + mc.options.getViewDistance().getValue() + " clamped " + mc.options.getClampedViewDistance();
