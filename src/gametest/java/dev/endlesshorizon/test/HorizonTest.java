@@ -88,10 +88,6 @@ public class HorizonTest implements FabricClientGameTest {
         drawn(ctx);
         ctx.waitTicks(80);
         ctx.takeScreenshot(KIND + "_" + name);
-        if (name.equals("04_moved")) {
-            ctx.waitTicks(1200);
-            ctx.takeScreenshot(KIND + "_" + name + "_later");
-        }
         log("screenshot " + name + " " + state(ctx));
     }
 
@@ -110,6 +106,24 @@ public class HorizonTest implements FabricClientGameTest {
             }
         }
         log("still drawing: " + state(ctx));
+    }
+
+    /** Sodium keeps its own list of what to draw. Every chunk that has all its neighbours must be on it. */
+    private static void sodiumDrawsAll(ClientGameTestContext ctx, String when) {
+        if (!EndlessHorizon.SODIUM) return;
+        ctx.waitTicks(20);
+        String r = ctx.computeOnClient(mc -> {
+            int ready = 0;
+            ChunkPos c = mc.player.getChunkPos();
+            for (int x = -90; x <= 90; x++) for (int z = -90; z <= 90; z++) {
+                boolean all = true;
+                for (int i = 0; i < 9 && all; i++) all = mc.world.getChunkManager().isChunkLoaded(c.x + x + i % 3 - 1, c.z + z + i / 3 - 1);
+                if (all) ready++;
+            }
+            int drawn = Integer.parseInt(mc.worldRenderer.getChunksDebugString().split("/")[1].split(" ")[0]) / mc.world.countVerticalSections();
+            return ready + " ready, " + drawn + " in Sodium";
+        });
+        check("Sodium draws every chunk " + when, r.split(" ")[0].equals(r.split(" ")[2]), r);
     }
 
     private static void fly(ClientGameTestContext ctx, TestSingleplayerContext sp, double x, double y, double z, float yaw, float pitch) {
@@ -214,6 +228,7 @@ public class HorizonTest implements FabricClientGameTest {
             fly(ctx, sp, 8, 190, 8, 225, 14);
             ctx.runOnClient(mc -> mc.options.hudHidden = true);
             shot(ctx, sp, "03_after");
+            sodiumDrawsAll(ctx, "after loading");
             section("far chunks match the world", () -> compare(ctx, sp));
             section("fly across the edge", () -> {
                 // over land that was far until now
@@ -227,17 +242,20 @@ public class HorizonTest implements FabricClientGameTest {
                     return (mc.world.getChunk(c.x, c.z) instanceof FarChunk ? "far" : "live") + " here, " + (mc.world.getChunk(0, 0) instanceof FarChunk ? "far" : "live") + " at the start";
                 });
                 check("live here, far where we were", mixed.equals("live here, far at the start"), mixed);
+                sodiumDrawsAll(ctx, "after moving");
                 shot(ctx, sp, "04_moved");
                 compare(ctx, sp);
                 fly(ctx, sp, 8, 190, 8, 45, 14);
                 ctx.waitTicks(100);
                 settle(ctx);
                 holes(ctx, RADIUS);
+                sodiumDrawsAll(ctx, "after going back");
                 shot(ctx, sp, "05_back");
                 for (int i = 0; i < 30; i++) {
                     fly(ctx, sp, 8 + i * 13, 150, 8 + i * 5, 225, 12);
                 }
                 settle(ctx);
+                sodiumDrawsAll(ctx, "after flying around");
                 check("still right after flying around", holes(ctx, 6).isEmpty(), state(ctx));
                 compare(ctx, sp);
             });

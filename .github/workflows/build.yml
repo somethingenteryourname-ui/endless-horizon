@@ -50,7 +50,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
           set +e
           if [ "${{ matrix.kind }}" = "sodium" ]; then python3 tools/fetch_test_mods.py | tee versions.txt; fi
-          mkdir -p build/playtest; echo "eula=true" | tee eula.txt > build/playtest/eula.txt
+          mkdir -p run && echo "eula=true" > run/eula.txt
           for attempt in 1 2; do
             timeout 2700 gradle playTest -Ploader_version=0.20.1 --stacktrace > gametest-full.log 2>&1 &
             job=$!
