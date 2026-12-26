@@ -11,8 +11,11 @@ final class GraphicsMemory {
     private static int freeMb = UNKNOWN;
     /** Some drivers say they can answer and then always answer 0. Only believe one that has had room before. */
     private static boolean believable;
+    private static Boolean software;
 
     static void check() {
+        if (software == null) software = String.valueOf(GL11.glGetString(GL11.GL_RENDERER)).contains("llvmpipe");
+        if (software) return; // no graphics card, it would answer with the PC's normal memory
         try {
             GLCapabilities gl = GL.getCapabilities();
             if (gl.GL_NVX_gpu_memory_info) {

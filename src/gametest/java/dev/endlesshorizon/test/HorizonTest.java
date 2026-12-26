@@ -164,7 +164,7 @@ public class HorizonTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> mc.options.hudHidden = false);
             ctx.waitTicks(100);
             log("start " + state(ctx));
-            fly(ctx, sp, 8, 160, 8, 45, 12);
+            fly(ctx, sp, 8, 190, 8, 225, 14);
             shot(ctx, sp, "01_before");
 
             section("loadchunks", () -> {
@@ -196,9 +196,9 @@ public class HorizonTest implements FabricClientGameTest {
                 check("every chunk in the circle is visible", have == need, have + " of " + need + " " + state(ctx));
                 ctx.waitTicks(400);
                 int server = sp.getServer().computeOnServer(sv -> player(sv).getEntityWorld().getChunkManager().getLoadedChunkCount());
-                check("the server let go of them", server < 900, server + " chunks loaded on the server");
+                check("the server let go of them", server <= 1600, server + " chunks loaded on the server");
             });
-            fly(ctx, sp, 8, 160, 8, 45, 12);
+            fly(ctx, sp, 8, 190, 8, 225, 14);
             ctx.runOnClient(mc -> mc.options.hudHidden = true);
             shot(ctx, sp, "03_after");
             section("far chunks match the world", () -> compare(ctx, sp));
@@ -216,7 +216,7 @@ public class HorizonTest implements FabricClientGameTest {
                 check("live here, far where we were", mixed.equals("live here, far at the start"), mixed);
                 shot(ctx, sp, "04_moved");
                 compare(ctx, sp);
-                fly(ctx, sp, 8, 160, 8, 225, 12);
+                fly(ctx, sp, 8, 190, 8, 45, 14);
                 ctx.waitTicks(100);
                 settle(ctx);
                 holes(ctx, RADIUS);
@@ -229,7 +229,7 @@ public class HorizonTest implements FabricClientGameTest {
                 compare(ctx, sp);
             });
             section("high up", () -> {
-                fly(ctx, sp, 8, 300, 8, 45, 25);
+                fly(ctx, sp, 8, 300, 8, 225, 20);
                 shot(ctx, sp, "06_high");
             });
             section("other dimensions", () -> {

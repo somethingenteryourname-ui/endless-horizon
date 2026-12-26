@@ -34,6 +34,16 @@ public abstract class ServerChunkLoadingManagerMixin implements SavedChunkReader
         return getUpdatedChunkNbt(pos);
     }
 
+    @Shadow
+    private boolean save(Chunk chunk) {
+        throw new AssertionError();
+    }
+
+    @Override
+    public void endlesshorizon$save(Chunk chunk) {
+        save(chunk);
+    }
+
     @Inject(method = "save(Lnet/minecraft/world/chunk/Chunk;)Z", at = @At("RETURN"))
     private void endlesshorizon$saved(Chunk chunk, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() && chunk instanceof WorldChunk) FarChunks.onWritten(world.getRegistryKey(), chunk.getPos());

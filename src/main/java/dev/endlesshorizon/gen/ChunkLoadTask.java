@@ -2,6 +2,7 @@ package dev.endlesshorizon.gen;
 
 import com.google.gson.Gson;
 import dev.endlesshorizon.EndlessHorizon;
+import dev.endlesshorizon.far.SavedChunkReader;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
 import net.minecraft.nbt.NbtCompound;
@@ -22,6 +23,7 @@ import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.WorldSavePath;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.chunk.WorldChunk;
 import net.minecraft.world.dimension.DimensionType;
 
 import java.io.IOException;
@@ -241,6 +243,8 @@ public final class ChunkLoadTask {
             chunk = CompletableFuture.failedFuture(e);
         }
         chunk.whenCompleteAsync((result, error) -> {
+            WorldChunk made = chunks.getWorldChunk(pos.x, pos.z);
+            if (made != null) ((SavedChunkReader) chunks.chunkLoadingManager).endlesshorizon$save(made);
             chunks.removeTicket(TICKET, pos, 0);
             working--;
             finished(todo);

@@ -50,7 +50,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
           set +e
           export JAVA_TOOL_OPTIONS="-Dfabric.client.gametest.disableNetworkSynchronizer=true"
-          if [ "${{ matrix.kind }}" = "sodium" ]; then EXTRA="-PwithSodium"; fi
+          if [ "${{ matrix.kind }}" = "sodium" ]; then
+            newest() { curl -s -G "https://api.modrinth.com/v2/project/$1/version" --data-urlencode 'game_versions=["1.21.11"]' --data-urlencode 'loaders=["fabric"]' | jq -r '[.[] | select(.version_type=="release")][0] | .id + " " + .version_number'; }
+            S=$(newest sodium); X=$(newest sodium-extra); echo "testing with $S, $X" | tee versions.txt
+            EXTRA="-PwithSodium -PsodiumRuntime=${S%% *} -PsodiumExtraRuntime=${X%% *}"
+          fi
           for attempt in 1 2; do
             timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest $EXTRA --stacktrace > gametest-full.log 2>&1
             status=$?
@@ -67,7 +71,7 @@ jobs:
           git init -q && git checkout -q -b "build-log-${{ matrix.kind }}"
           git config user.name "build-bot" && git config user.email "build-bot@users.noreply.github.com"
           cp "$GITHUB_WORKSPACE/build.log" . 2>/dev/null || echo "no log" > build.log
-          cp "$GITHUB_WORKSPACE/gametest.log" . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE/gametest.log" "$GITHUB_WORKSPACE/versions.txt" . 2>/dev/null || true
           echo "${{ github.sha }} ${{ job.status }}" > status.txt
           mkdir -p jar && cp "$GITHUB_WORKSPACE"/build/libs/*.jar jar/ 2>/dev/null || true
           rm -f jar/*-sources.jar

@@ -43,6 +43,8 @@ public final class FarChunks {
     }
 
     private static final int MOST_LOADING = 96;
+    /** Memory limits never bring far chunks closer than this. */
+    private static final int LEAST_REACH = 32;
     private static final int THREADS = Math.clamp(Runtime.getRuntime().availableProcessors() / 2, 1, 4);
     private static final ExecutorService READERS = Executors.newFixedThreadPool(THREADS, r -> {
         Thread t = new Thread(r, "Endless Horizon reading");
@@ -210,8 +212,8 @@ public final class FarChunks {
             long pos = ChunkPos.toLong(x, z);
             if (present(pos) || missing.contains(pos)) continue;
             if (!source.mightHave(x, z)) continue;
-            if (overBudget()) {
-                memoryReach = Math.max(16, (int) Spiral.distance(cursor) - 1);
+            if (overBudget() && Spiral.distance(cursor) > LEAST_REACH) {
+                memoryReach = Math.max(LEAST_REACH, (int) Spiral.distance(cursor) - 1);
                 outOfMemory = true;
                 sweepNeeded = true;
                 return;
@@ -309,8 +311,8 @@ public final class FarChunks {
     private void checkMemory() {
         GraphicsMemory.check();
         long budget = EndlessHorizon.config().memoryBudget();
-        if (bytes > budget * 1.05 || GraphicsMemory.low() && outOfMemory) {
-            memoryReach = Math.max(16, Math.min(memoryReach, reach) - 4);
+        if (bytes > budget * 1.05) {
+            memoryReach = Math.max(LEAST_REACH, Math.min(memoryReach, reach) - 4);
             outOfMemory = true;
             sweepNeeded = true;
         } else if (outOfMemory && bytes < budget * 0.85 && GraphicsMemory.plenty()) {
