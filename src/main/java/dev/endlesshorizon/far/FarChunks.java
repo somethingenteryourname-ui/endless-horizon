@@ -89,6 +89,7 @@ public final class FarChunks {
     private boolean outOfMemory;
     private int farthestSquared;
     private float fog;
+    private float frameMicros;
 
     private static final class Job {
         final int x, z;
@@ -150,6 +151,11 @@ public final class FarChunks {
     public void frame(MinecraftClient client) {
         if (closed || this != active || client.player == null) return;
         long now = System.nanoTime();
+        update(client, now);
+        frameMicros += ((System.nanoTime() - now) / 1000f - frameMicros) * 0.02f;
+    }
+
+    private void update(MinecraftClient client, long now) {
         float seconds = Math.min((now - lastFrame) / 1e9f, 0.5f);
         lastFrame = now;
         if (source == null) start(client);
@@ -406,6 +412,11 @@ public final class FarChunks {
     /** Distance in chunks where the fog should close. */
     public float fogDistance() {
         return fog;
+    }
+
+    /** Time this mod takes per frame, in microseconds, averaged over the last frames. */
+    public int frameMicros() {
+        return Math.round(frameMicros);
     }
 
     public int count() {

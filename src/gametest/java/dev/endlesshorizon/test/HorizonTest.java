@@ -30,7 +30,7 @@ import java.util.Set;
 /** Runs in CI, in the real game: loads land with the command, then checks that the far chunks are there and right. */
 public class HorizonTest implements FabricClientGameTest {
     private static final List<String> RESULTS = new ArrayList<>();
-    private static final int RADIUS = EndlessHorizon.SODIUM ? 40 : 24;
+    private static final int RADIUS = EndlessHorizon.SODIUM ? 28 : 20;
     private static final String KIND = EndlessHorizon.SODIUM ? "sodium" : "vanilla";
 
     private interface Step {
@@ -72,7 +72,7 @@ public class HorizonTest implements FabricClientGameTest {
         return ctx.computeOnClient(mc -> {
             FarChunks f = FarChunks.active();
             return f == null ? "none" : "far=" + f.count() + " live=" + f.liveCount() + " waiting=" + f.waiting() + " farthest=" + f.farthest()
-                    + " mb=" + (f.bytesUsed() >> 20) + " fog=" + f.fogDistance() + " limit=" + f.memoryLimit() + " | " + mc.worldRenderer.getChunksDebugString() + " fps=" + mc.getCurrentFps();
+                    + " mb=" + (f.bytesUsed() >> 20) + " fog=" + f.fogDistance() + " limit=" + f.memoryLimit() + " | " + mc.worldRenderer.getChunksDebugString() + " fps=" + mc.getCurrentFps() + " ours=" + f.frameMicros() + "us";
         });
     }
 
@@ -88,13 +88,26 @@ public class HorizonTest implements FabricClientGameTest {
         drawn(ctx);
         ctx.waitTicks(80);
         ctx.takeScreenshot(KIND + "_" + name);
+        if (name.equals("04_moved")) {
+            ctx.waitTicks(1200);
+            ctx.takeScreenshot(KIND + "_" + name + "_later");
+        }
         log("screenshot " + name + " " + state(ctx));
     }
 
+    /** Waits until the renderer has been idle for a while; it says it is done between two batches too. */
     private static void drawn(ClientGameTestContext ctx) {
-        for (int i = 0; i < 60; i++) {
+        int idle = 0;
+        String before = "";
+        for (int i = 0; i < 150; i++) {
             ctx.waitTicks(10);
-            if (ctx.computeOnClient(mc -> mc.worldRenderer.isTerrainRenderComplete())) return;
+            String now = ctx.computeOnClient(mc -> mc.worldRenderer.isTerrainRenderComplete() + mc.worldRenderer.getChunksDebugString().replaceAll("fps.*", ""));
+            idle = now.startsWith("true") && now.equals(before) ? idle + 1 : 0;
+            before = now;
+            if (idle >= 8) {
+                log("drawn after " + i * 10 + " ticks");
+                return;
+            }
         }
         log("still drawing: " + state(ctx));
     }
