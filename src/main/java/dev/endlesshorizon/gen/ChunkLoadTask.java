@@ -63,6 +63,9 @@ public final class ChunkLoadTask {
         }
     }
 
+    private record Held(ChunkPos pos, long since) {
+    }
+
     private record Todo(ChunkPos pos, Square square) {
     }
 
@@ -76,6 +79,8 @@ public final class ChunkLoadTask {
     private final ArrayDeque<Todo> toMake = new ArrayDeque<>();
     /** Squares with chunks still in the making, oldest first. After a restart the work begins again at the oldest. */
     private final ArrayDeque<Square> unfinished = new ArrayDeque<>();
+    /** Chunks near a player, kept for a few seconds until light from their neighbours has spread and then saved by us. */
+    private final ArrayDeque<Held> held = new ArrayDeque<>();
     /** {time, done} once a second, for the speed. */
     private final ArrayDeque<long[]> history = new ArrayDeque<>();
 
@@ -161,6 +166,7 @@ public final class ChunkLoadTask {
             // the game doesn't unload or save chunks on the pause screen, so memory would fill up
             chunks.tick(() -> true, false);
         }
+        letGo(false);
         if (paused) return;
 
         boolean room = chunks.chunkLoadingManager.getLoadedChunkCount() < MOST_IN_MEMORY;
@@ -172,7 +178,7 @@ public final class ChunkLoadTask {
             if (next == null) break;
             look(next);
         }
-        if (square >= squares && working == 0 && toMake.isEmpty()) finish();
+        if (square >= squares && working == 0 && toMake.isEmpty() && held.isEmpty()) finish();
     }
 
     private Todo next() {
@@ -243,13 +249,31 @@ public final class ChunkLoadTask {
             chunk = CompletableFuture.failedFuture(e);
         }
         chunk.whenCompleteAsync((result, error) -> {
-            WorldChunk made = chunks.getWorldChunk(pos.x, pos.z);
-            if (made != null) ((SavedChunkReader) chunks.chunkLoadingManager).endlesshorizon$save(made);
-            chunks.removeTicket(TICKET, pos, 0);
+            if (nearPlayer(pos)) held.add(new Held(pos, System.currentTimeMillis()));
+            else chunks.removeTicket(TICKET, pos, 0);
             working--;
             finished(todo);
             if (error != null && failed++ < 5) EndlessHorizon.LOG.warn("Could not load chunk {}", pos, error);
         }, server);
+    }
+
+    /** The game keeps chunks around players in memory without saving them. */
+    private boolean nearPlayer(ChunkPos pos) {
+        int near = server.getPlayerManager().getViewDistance() + 16;
+        for (ServerPlayerEntity player : world.getPlayers()) {
+            if (player.getChunkPos().getChebyshevDistance(pos) <= near) return true;
+        }
+        return false;
+    }
+
+    private void letGo(boolean all) {
+        long before = System.currentTimeMillis() - 4000;
+        while (!held.isEmpty() && (all || held.peek().since < before)) {
+            ChunkPos pos = held.poll().pos;
+            WorldChunk chunk = chunks.getWorldChunk(pos.x, pos.z);
+            if (chunk != null) ((SavedChunkReader) chunks.chunkLoadingManager).endlesshorizon$save(chunk);
+            chunks.removeTicket(TICKET, pos, 0);
+        }
     }
 
     private void everySecond(long now) {
@@ -308,6 +332,7 @@ public final class ChunkLoadTask {
 
     private void stop() {
         stopped = true;
+        letGo(true);
         bar.clearPlayers();
     }
 

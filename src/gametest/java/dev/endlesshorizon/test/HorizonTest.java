@@ -92,7 +92,7 @@ public class HorizonTest implements FabricClientGameTest {
     }
 
     private static void drawn(ClientGameTestContext ctx) {
-        for (int i = 0; i < 300; i++) {
+        for (int i = 0; i < 60; i++) {
             ctx.waitTicks(10);
             if (ctx.computeOnClient(mc -> mc.worldRenderer.isTerrainRenderComplete())) return;
         }

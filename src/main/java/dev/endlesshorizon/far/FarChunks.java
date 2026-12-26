@@ -191,7 +191,7 @@ public final class FarChunks {
         }
         search();
 
-        float target = Math.clamp((float) Math.sqrt(farthestSquared) + 1, Math.min(liveDistance, Math.max(reach, 2)), Math.max(reach, liveDistance));
+        float target = Math.clamp((float) Math.sqrt(farthestSquared), Math.min(liveDistance, Math.max(reach, 2)), Math.max(reach, liveDistance));
         fog = fog == 0 ? Math.max(liveDistance, 2) : fog + (target - fog) * Math.min(1, seconds * 1.5f);
     }
 
