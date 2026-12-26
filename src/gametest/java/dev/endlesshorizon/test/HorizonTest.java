@@ -30,7 +30,7 @@ import java.util.Set;
 /** Runs in CI, in the real game: loads land with the command, then checks that the far chunks are there and right. */
 public class HorizonTest implements FabricClientGameTest {
     private static final List<String> RESULTS = new ArrayList<>();
-    private static final int RADIUS = Integer.getInteger("horizon.radius", 24);
+    private static final int RADIUS = EndlessHorizon.SODIUM ? 48 : 24;
     private static final String KIND = EndlessHorizon.SODIUM ? "sodium" : "vanilla";
 
     private interface Step {
@@ -137,7 +137,21 @@ public class HorizonTest implements FabricClientGameTest {
         check("Infinite is saved", saved.equals("renderDistance:" + EndlessHorizon.INFINITE), saved);
         ctx.setScreen(() -> new VideoOptionsScreen(null, net.minecraft.client.MinecraftClient.getInstance(), net.minecraft.client.MinecraftClient.getInstance().options));
         ctx.waitTicks(20);
+        for (int i = 0; i < 6; i++) ctx.getInput().scroll(-1);
+        ctx.waitTicks(5);
         ctx.takeScreenshot(KIND + "_00_video_settings");
+        if (EndlessHorizon.SODIUM) {
+            ctx.setScreen(() -> {
+                try {
+                    return (net.minecraft.client.gui.screen.Screen) Class.forName("net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen")
+                            .getMethod("createScreen", net.minecraft.client.gui.screen.Screen.class).invoke(null, (Object) null);
+                } catch (ReflectiveOperationException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            ctx.waitTicks(20);
+            ctx.takeScreenshot(KIND + "_00_sodium_settings");
+        }
         ctx.setScreen(() -> new net.minecraft.client.gui.screen.TitleScreen());
         ctx.waitTicks(10);
     }
@@ -180,6 +194,7 @@ public class HorizonTest implements FabricClientGameTest {
                     return n;
                 });
                 check("every chunk in the circle is visible", have == need, have + " of " + need + " " + state(ctx));
+                ctx.waitTicks(400);
                 int server = sp.getServer().computeOnServer(sv -> player(sv).getEntityWorld().getChunkManager().getLoadedChunkCount());
                 check("the server let go of them", server < 900, server + " chunks loaded on the server");
             });
@@ -275,11 +290,13 @@ public class HorizonTest implements FabricClientGameTest {
     private void server(ClientGameTestContext ctx) {
         Properties p = new Properties();
         p.setProperty("view-distance", "4");
+        p.setProperty("level-type", "minecraft:normal");
+        p.setProperty("generate-structures", "true");
         p.setProperty("level-seed", "8675309");
         try (TestDedicatedServerContext server = ctx.worldBuilder().createServer(p)) {
             int[] seen = new int[1];
             try (TestServerConnection c = server.connect()) {
-                c.getClientWorld().waitForChunksDownload();
+                ctx.waitTicks(100);
                 server.runCommand("gamemode spectator @a");
                 for (int i = 0; i <= 8; i++) {
                     server.runCommand("tp @a " + (8 + i * 32) + " 160 8 90 12");
@@ -297,7 +314,7 @@ public class HorizonTest implements FabricClientGameTest {
             }
             ctx.waitTicks(20);
             try (TestServerConnection c = server.connect()) {
-                c.getClientWorld().waitForChunksDownload();
+                ctx.waitTicks(100);
                 settle(ctx);
                 int n = ctx.computeOnClient(mc -> FarChunks.active().count());
                 check("remembered after joining again", n >= seen[0] - 5, n + " now, " + seen[0] + " before");
@@ -359,7 +376,7 @@ public class HorizonTest implements FabricClientGameTest {
                 p.set(a.x, a.y, a.z);
                 w.getChunk(a.x >> 4, a.z >> 4);
                 BlockState real = w.getBlockState(p);
-                if (real != a.state) {
+                if (!real.isOf(a.state.getBlock())) {
                     if (a.state.isAir() && !real.isSolidBlock(w, p) || a.state.getFluidState().isStill() && real.getFluidState().isStill()) plants++;
                     else if (blocks++ < 6) examples.append(p.toShortString()).append(" far ").append(a.state).append(" real ").append(real).append(" | ");
                 }

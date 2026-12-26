@@ -132,7 +132,7 @@ final class ChunkFormat {
                 sky[index + 1] = s.getByteArray("SkyLight").filter(b -> b.length == 2048).map(ChunkNibbleArray::new).orElse(null);
             }
         }
-        FarLight.complete(block, sky, world.getDimension().hasSkyLight());
+        FarLight.complete(block, sky, sections, world.getDimension().hasSkyLight(), lit);
         Map<Heightmap.Type, long[]> heights = new HashMap<>();
         NbtCompound maps = nbt.getCompoundOrEmpty("Heightmaps");
         for (Heightmap.Type type : ChunkStatus.FULL.getHeightmapTypes()) {
@@ -233,7 +233,7 @@ final class ChunkFormat {
                 sky[i] = lights.get(LightType.SKY).getLightSection(p);
             }
         }
-        FarLight.complete(block, sky, world.getDimension().hasSkyLight());
+        FarLight.complete(block, sky, chunk.getSectionArray(), world.getDimension().hasSkyLight(), true);
         Map<Heightmap.Type, long[]> heights = new HashMap<>();
         for (Map.Entry<Heightmap.Type, Heightmap> e : chunk.getHeightmaps()) heights.put(e.getKey(), e.getValue().asLongArray().clone());
         ChunkSection[] sections = chunk.getSectionArray().clone();

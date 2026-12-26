@@ -9,6 +9,8 @@ final class GraphicsMemory {
     private static final int NVIDIA_FREE_KB = 0x9049, AMD_TEXTURE_FREE_KB = 0x87FC;
     private static final int UNKNOWN = -1;
     private static int freeMb = UNKNOWN;
+    /** Some drivers say they can answer and then always answer 0. Only believe one that has had room before. */
+    private static boolean believable;
 
     static void check() {
         try {
@@ -20,16 +22,17 @@ final class GraphicsMemory {
                 GL11.glGetIntegerv(AMD_TEXTURE_FREE_KB, kb);
                 freeMb = kb[0] / 1024;
             }
+            believable |= freeMb > 1000;
         } catch (RuntimeException e) {
             freeMb = UNKNOWN; // not running on OpenGL
         }
     }
 
     static boolean low() {
-        return freeMb != UNKNOWN && freeMb < 500;
+        return believable && freeMb != UNKNOWN && freeMb < 500;
     }
 
     static boolean plenty() {
-        return freeMb == UNKNOWN || freeMb > 1200;
+        return !believable || freeMb == UNKNOWN || freeMb > 1200;
     }
 }

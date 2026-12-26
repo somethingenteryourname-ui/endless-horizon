@@ -4,6 +4,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkSectionPos;
 import net.minecraft.world.LightType;
 import net.minecraft.world.chunk.ChunkNibbleArray;
+import net.minecraft.world.chunk.ChunkSection;
 
 import java.util.Arrays;
 
@@ -34,12 +35,17 @@ public final class FarLight {
         return section(type, ChunkSectionPos.getSectionCoord(pos.getY())).get(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15);
     }
 
-    /** Fills the gaps: missing block light is dark, missing sky light carries on from the section above. */
-    static void complete(ChunkNibbleArray[] block, ChunkNibbleArray[] sky, boolean hasSky) {
+    /**
+     * Fills the gaps the game leaves. Missing block light is dark. Missing sky light carries on from the section
+     * above, except where there are blocks: the game only leaves those out when they are completely dark.
+     */
+    static void complete(ChunkNibbleArray[] block, ChunkNibbleArray[] sky, ChunkSection[] sections, boolean hasSky, boolean known) {
         ChunkNibbleArray above = hasSky ? LIT : DARK;
         ChunkNibbleArray below = above;
         for (int i = sky.length - 1; i >= 0; i--) {
             block[i] = shrink(block[i] == null ? DARK : block[i]);
+            ChunkSection here = i > 0 && i <= sections.length ? sections[i - 1] : null;
+            if (sky[i] == null && known && here != null && !here.isEmpty()) sky[i] = DARK;
             if (sky[i] == null) {
                 if (below == null) below = shrink(carryDown(above));
                 sky[i] = below;
