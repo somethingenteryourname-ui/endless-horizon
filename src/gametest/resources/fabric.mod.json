@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "endlesshorizon-gametest",
+  "version": "1.0.0",
+  "name": "Endless Horizon test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.endlesshorizon.test.HorizonTest"
+    ]
+  },
+  "depends": {
+    "endlesshorizon": "*"
+  }
+}

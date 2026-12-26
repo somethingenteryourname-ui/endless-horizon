@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.endlesshorizon.sodium.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.endlesshorizon.sodium.SodiumMixinPlugin",
+  "client": [
+    "UnloadPacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

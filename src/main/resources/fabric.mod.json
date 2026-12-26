@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "endlesshorizon",
+  "version": "${version}",
+  "name": "Endless Horizon",
+  "description": "Render distance up to Infinite. Chunks you have loaded stay visible far past the normal limit, and /loadchunks loads all the land around you for it.",
+  "authors": [
+    "Vorinity_"
+  ],
+  "contributors": [
+    "Johni0702 (Bobby, which this mod's far chunk system is modelled on)"
+  ],
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/endlesshorizon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.endlesshorizon.EndlessHorizon"
+    ],
+    "sodium:config_api_user": [
+      "dev.endlesshorizon.sodium.SodiumSettings"
+    ]
+  },
+  "mixins": [
+    "endlesshorizon.mixins.json",
+    "endlesshorizon.sodium.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "bobby": "*",
+    "sodium": "<0.8.0"
+  }
+}
