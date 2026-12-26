@@ -1,0 +1,96 @@
+[22:46:00] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- slider
+[22:46:00] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Infinite is accepted :: Render Distance value 129 clamped 256
+[22:46:00] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Infinite is saved :: renderDistance:129
+[22:46:03] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- slider took 3 s
+[22:46:03] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- own world
+[22:46:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST start far=0 live=120 waiting=0 farthest=0 mb=0 fog=5.0 limit=-1 | C: 60/1848 D: 256 fps=11 ours=838us
+[22:46:45] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 290 ticks
+[22:46:49] [Test thread/INFO]: [STDOUT]: HORIZONTEST screenshot 01_before far=120 live=157 waiting=0 farthest=13 mb=2 fog=13.038392 limit=-1 | C: 36/5112 D: 256 fps=58 ours=2us
+[22:46:49] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- loadchunks
+[22:46:50] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 11 of 2,453 (0%) · 11/s, 4 min left | far=120 live=157 waiting=0 farthest=13 mb=2 fog=13.038401 limit=-1 | C: 36/5112 D: 256 fps=29 ours=3us
+[22:47:01] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 273 of 2,453 (11%) · 24/s, 1 min left | far=236 live=157 waiting=0 farthest=28 mb=4 fog=27.942623 limit=-1 | C: 108/6864 D: 256 fps=19 ours=69us
+[22:47:16] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 640 of 2,453 (26%) · 25/s, 1 min left | far=604 live=157 waiting=0 farthest=28 mb=10 fog=27.999998 limit=-1 | C: 162/15168 D: 256 fps=10 ours=46us
+[22:47:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 947 of 2,453 (38%) · 23/s, 1 min left | far=851 live=157 waiting=0 farthest=28 mb=15 fog=27.999998 limit=-1 | C: 162/19872 D: 256 fps=19 ours=39us
+[22:47:42] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 1,237 of 2,453 (50%) · 25/s, 49 s left | far=1160 live=157 waiting=0 farthest=28 mb=21 fog=27.999998 limit=-1 | C: 162/27312 D: 256 fps=19 ours=20us
+[22:47:54] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 1,482 of 2,453 (60%) · 20/s, 48 s left | far=1336 live=157 waiting=6 farthest=28 mb=24 fog=27.999998 limit=-1 | C: 162/30240 D: 256 fps=19 ours=17us
+[22:48:09] [Test thread/INFO]: [STDOUT]: HORIZONTEST loading: Loading chunks: 1,950 of 2,453 (79%) · 29/s, 17 s left | far=1771 live=157 waiting=1 farthest=28 mb=32 fog=27.999998 limit=-1 | C: 295/40368 D: 256 fps=8 ours=28us
+[22:48:25] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS loadchunks finishes :: 96 s
+[22:48:27] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS every chunk in the circle is visible :: 2453 of 2453 far=2296 live=157 waiting=0 farthest=28 mb=42 fog=27.999998 limit=-1 | C: 995/53592 D: 256 fps=6 ours=31us
+[22:49:48] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS the server let go of them :: 1369 chunks loaded on the server
+[22:49:48] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- loadchunks took 179 s
+[22:50:11] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 80 ticks
+[22:50:26] [Test thread/INFO]: [STDOUT]: HORIZONTEST screenshot 03_after far=2296 live=157 waiting=0 farthest=28 mb=42 fog=28.0 limit=-1 | C: 1550/53592 D: 256 fps=4 ours=3us
+[22:50:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after loading :: 2233 ready, 2233 in Sodium
+[22:50:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- far chunks match the world
+[22:50:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 154 plants left out, of 7084. 
+[22:50:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- far chunks match the world took 1 s
+[22:50:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- fly across the edge
+[22:51:13] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS no holes after moving :: far=2296 live=157 waiting=0 farthest=42 mb=42 fog=42.0 limit=-1 | C: 3222/53592 D: 256 fps=2 ours=45us
+[22:51:13] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS live here, far where we were :: live here, far at the start
+[22:51:22] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after moving :: 2233 ready, 2233 in Sodium
+[22:52:01] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 80 ticks
+[22:52:39] [Test thread/INFO]: [STDOUT]: HORIZONTEST screenshot 04_moved far=2296 live=157 waiting=0 farthest=42 mb=42 fog=42.0 limit=-1 | C: 3222/53592 D: 256 fps=1 ours=5us
+[22:52:40] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 107 plants left out, of 5824. 
+[22:53:15] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after going back :: 2233 ready, 2233 in Sodium
+[22:53:36] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 80 ticks
+[22:53:56] [Test thread/INFO]: [STDOUT]: HORIZONTEST screenshot 05_back far=2296 live=157 waiting=0 farthest=28 mb=42 fog=28.0 limit=-1 | C: 1563/53592 D: 256 fps=4 ours=4us
+[22:55:15] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after flying around :: 2277 ready, 2277 in Sodium
+[22:55:15] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS still right after flying around :: far=2346 live=157 waiting=0 farthest=53 mb=43 fog=53.468845 limit=-1 | C: 278/54648 D: 256 fps=24 ours=318us
+[22:55:16] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 43 plants left out, of 4032. 
+[22:55:16] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- fly across the edge took 284 s
+[22:55:16] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- high up
+[22:55:38] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 80 ticks
+[22:55:54] [Test thread/INFO]: [STDOUT]: HORIZONTEST screenshot 06_high far=2346 live=157 waiting=0 farthest=32 mb=43 fog=32.695568 limit=-1 | C: 1545/54648 D: 256 fps=4 ours=36us
+[22:55:54] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- high up took 38 s
+[22:55:54] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- other dimensions
+[22:56:01] [Test thread/INFO]: [STDOUT]: HORIZONTEST nether far=0 live=81 waiting=0 farthest=0 mb=0 fog=5.0 limit=-1 | C: 116/784 D: 256 fps=29 ours=104us
+[22:56:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks come back after the Nether :: far=2380 live=157 waiting=0 farthest=34 mb=43 fog=34.885525 limit=-1 | C: 1566/55440 D: 256 fps=5 ours=387us
+[22:56:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- other dimensions took 36 s
+[22:56:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- commands
+[22:57:03] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS pause :: 
+[22:57:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS distance command :: far=852 live=157 waiting=0 farthest=18 mb=15 fog=16.000002 limit=-1 | C: 578/20856 D: 16 fps=8 ours=58us
+[22:57:29] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- commands took 58 s
+[22:57:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- own world took 687 s
+[22:57:31] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- own world again
+[22:57:48] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS loadchunks carries on after leaving :: Loading chunks: 1,904 done, 32 chunks out · 62/s
+[22:58:19] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks are there right after joining :: far=3574 live=157 waiting=0 farthest=68 mb=64 fog=68.541954 limit=-1 | C: 1610/82392 D: 256 fps=5 ours=394us
+[22:58:21] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 158 plants left out, of 7560. 
+[22:58:21] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- pause screen
+[22:59:32] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS carries on while paused :: 442 -> 3151 paused=true
+[22:59:33] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- pause screen took 72 s
+[22:59:34] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- own world again took 122 s
+[22:59:34] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- server
+[23:00:28] [Test thread/INFO]: [STDOUT]: HORIZONTEST server far=176 live=117 waiting=0 farthest=21 mb=2 fog=21.377552 limit=-1 | C: 88/5304 D: 256 fps=10 ours=178us
+[23:00:28] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS explored server chunks stay visible :: far=176 live=117 waiting=0 farthest=21 mb=2 fog=21.377552 limit=-1 | C: 88/5304 D: 256 fps=10 ours=178us
+[23:00:28] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS no loading on servers :: 
+[23:00:37] [Test thread/INFO]: [STDOUT]: HORIZONTEST drawn after 80 ticks
+[23:00:57] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS remembered after joining again :: 176 now, 176 before
+[23:00:57] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS remembered chunks look right :: 176 chunks, 0 without ground, 0 dark
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST ---- server took 83 s
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST ==== SUMMARY sodium
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Infinite is accepted :: Render Distance value 129 clamped 256
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Infinite is saved :: renderDistance:129
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS loadchunks finishes :: 96 s
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS every chunk in the circle is visible :: 2453 of 2453 far=2296 live=157 waiting=0 farthest=28 mb=42 fog=27.999998 limit=-1 | C: 995/53592 D: 256 fps=6 ours=31us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS the server let go of them :: 1369 chunks loaded on the server
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after loading :: 2233 ready, 2233 in Sodium
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 154 plants left out, of 7084. 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS no holes after moving :: far=2296 live=157 waiting=0 farthest=42 mb=42 fog=42.0 limit=-1 | C: 3222/53592 D: 256 fps=2 ours=45us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS live here, far where we were :: live here, far at the start
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after moving :: 2233 ready, 2233 in Sodium
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 107 plants left out, of 5824. 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after going back :: 2233 ready, 2233 in Sodium
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS Sodium draws every chunk after flying around :: 2277 ready, 2277 in Sodium
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS still right after flying around :: far=2346 live=157 waiting=0 farthest=53 mb=43 fog=53.468845 limit=-1 | C: 278/54648 D: 256 fps=24 ours=318us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 43 plants left out, of 4032. 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks come back after the Nether :: far=2380 live=157 waiting=0 farthest=34 mb=43 fog=34.885525 limit=-1 | C: 1566/55440 D: 256 fps=5 ours=387us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS pause :: 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS distance command :: far=852 live=157 waiting=0 farthest=18 mb=15 fog=16.000002 limit=-1 | C: 578/20856 D: 16 fps=8 ours=58us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS loadchunks carries on after leaving :: Loading chunks: 1,904 done, 32 chunks out · 62/s
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks are there right after joining :: far=3574 live=157 waiting=0 farthest=68 mb=64 fog=68.541954 limit=-1 | C: 1610/82392 D: 256 fps=5 ours=394us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS far chunks equal the server's :: 0 wrong blocks, 0 wrong lights, 158 plants left out, of 7560. 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS carries on while paused :: 442 -> 3151 paused=true
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS explored server chunks stay visible :: far=176 live=117 waiting=0 farthest=21 mb=2 fog=21.377552 limit=-1 | C: 88/5304 D: 256 fps=10 ours=178us
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS no loading on servers :: 
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS remembered after joining again :: 176 now, 176 before
+[23:00:58] [Test thread/INFO]: [STDOUT]: HORIZONTEST CHECK PASS remembered chunks look right :: 176 chunks, 0 without ground, 0 dark
